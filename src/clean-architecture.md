@@ -1,6 +1,6 @@
 # Clean Architecture in .NET
 
-![image](images/clean-architecture.png)
+<img src="images/clean-architecture.png" alt="Clean Architecture layers" width="360">
 
 - Single-Project ASP.NET Core
 - Separation of Concerns
