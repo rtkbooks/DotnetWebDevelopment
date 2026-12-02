@@ -1,8 +1,12 @@
 # Authentication vs. Authorization
 
-![image](images/authentication_and_authorization.png)
+![Authentication vs. Authorization](images/authentication_and_authorization.png)
+
+**Authentication** verifies who you are, and **authorization** determines what you’re allowed to do. At school, showing your student ID helps staff verify your identity. On the school website, signing in serves the same purpose. In both cases, your identity can be verified while access to staff-only areas, such as the staff room or the staff page, is still denied.
 
 ## Authentication
+
+![image](images/authentication.png)
 
 **Authentication** is the process of verifying the identity of a user, service, or device before allowing access to protected resources.
 
@@ -16,9 +20,9 @@
 - **One-Time Password (OTP):** Uses a temporary verification code sent through SMS, email, or an authenticator app. The code is valid for a limited time or a single use.
 - **Single Sign-On (SSO):** Allows users to access multiple connected applications using a single set of login credentials. Users authenticate once through a central identity provider without logging in separately to each application.
 
-![image](images/authentication.png)
-
 ## Authorization
+
+![image](images/authorization.png)
 
 **Authorization** determines which resources and operations an authenticated user or service is permitted to access.
 
@@ -31,8 +35,6 @@
 - **Access Control Lists (ACLs):** Specify which users or groups can access a resource and what actions they can perform.
 - **Resource-Based Authorization:** Defines permissions directly on individual resources, such as files or API endpoints.
 - **Policy-Based Authorization:** Uses predefined rules and conditions to determine whether access should be granted or denied.
-
-![image](images/authorization.png)
 
 ## How Authentication and Authorization Work Together
 
