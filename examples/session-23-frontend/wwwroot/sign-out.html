@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>خروج | کارگاه وب</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span aria-hidden="true">&lt;/&gt;</span> کارگاه وب</a>
+    </div>
+  </header>
+
+  <main class="shell auth-layout">
+    <div class="panel auth-panel">
+      <h1>خروج از حساب</h1>
+      <p>می‌خواهید از حساب خود در این مرورگر خارج شوید؟</p>
+      <form method="post">
+        <p id="feedback" class="message" role="status"></p>
+        <div class="actions">
+          <button class="button" type="submit">تأیید خروج</button>
+          <a href="/">انصراف</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module">
+    import { bindForm, postJson } from '/api.js';
+
+    bindForm(async () => {
+      await postJson('/sign-out', {});
+      location.replace('/');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>خانه | کارگاه وب</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span aria-hidden="true">&lt;/&gt;</span> کارگاه وب</a>
+      <nav aria-label="حساب کاربری">
+        <div class="actions" id="guest-nav" hidden>
+          <a href="/sign-in.html">ورود</a>
+          <a class="button" href="/sign-up.html">ساخت حساب</a>
+        </div>
+        <div class="actions" id="user-nav" hidden>
+          <span>سلام، <bdi id="display-name"></bdi></span>
+          <a href="/sign-out.html">خروج</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell home">
+    <section class="hero">
+      <h1>فرانت‌اند در عمل</h1>
+      <p>وضعیت حساب از پاسخ <code dir="ltr">GET /profile</code> در ASP.NET Core خوانده می‌شود.</p>
+    </section>
+
+    <section class="panel profile" aria-labelledby="profile-title">
+      <h2 id="profile-title">وضعیت حساب</h2>
+      <p id="status" class="message" role="status">در حال دریافت وضعیت حساب…</p>
+      <dl id="profile" hidden>
+        <div><dt>نام کاربری</dt><dd><bdi id="username"></bdi></dd></div>
+        <div><dt>نقش</dt><dd><bdi id="role"></bdi></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <script type="module">
+    const status = document.querySelector('#status');
+    const guestNav = document.querySelector('#guest-nav');
+    const userNav = document.querySelector('#user-nav');
+    const profileDetails = document.querySelector('#profile');
+
+    async function loadProfile() {
+      guestNav.hidden = true;
+      userNav.hidden = true;
+      profileDetails.hidden = true;
+      status.textContent = 'در حال دریافت وضعیت حساب…';
+
+      try {
+        const response = await fetch('/profile', {
+          credentials: 'same-origin',
+          cache: 'no-store'
+        });
+
+        if (response.status === 401) {
+          guestNav.hidden = false;
+          status.textContent = 'شما به‌عنوان مهمان در حال مشاهدهٔ صفحه هستید.';
+          return;
+        }
+
+        if (response.status === 404) {
+          guestNav.hidden = false;
+          status.textContent = 'حساب پیدا نشد. دوباره وارد شوید یا حساب بسازید.';
+          return;
+        }
+
+        if (!response.ok) throw new Error('Profile request failed');
+
+        const profile = await response.json();
+        document.querySelector('#display-name').textContent = profile.name;
+        document.querySelector('#username').textContent = profile.username;
+        document.querySelector('#role').textContent = profile.role;
+        userNav.hidden = false;
+        profileDetails.hidden = false;
+        status.textContent = 'وارد شده‌اید.';
+      } catch {
+        status.textContent = 'وضعیت حساب دریافت نشد. صفحه را دوباره بارگیری کنید.';
+      }
+    }
+
+    window.addEventListener('pageshow', loadProfile);
+  </script>
+</body>
+</html>

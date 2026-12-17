@@ -1,0 +1,6 @@
+ASP.NET Core Identity Fundamentals
+
+![image](images/asp_net_core_identity.png)
+
+
+**ASP.NET Core** Identity is a built-in identity and user management framework for ASP.NET Core that simplifies the implementation of authentication and user-related security features. It provides functionality for user registration, login, logout, password hashing and validation, role and claim management, email confirmation, password recovery, account lockout, two-factor authentication (2FA), and external login providers such as Google and Microsoft. It integrates with ASP.NET Core's authentication and authorization infrastructure and typically uses Entity Framework Core to store user information in a database, although custom storage providers are also supported. Instead of implementing these security features manually, developers can use components such as UserManager, SignInManager, and RoleManager to manage users, authentication, and roles. In short, ASP.NET Core Identity is not an authentication mechanism itself, but a comprehensive user management framework built on top of ASP.NET Core's authentication and authorization infrastructure.

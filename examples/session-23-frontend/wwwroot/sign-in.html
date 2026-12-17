@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ورود | کارگاه وب</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span aria-hidden="true">&lt;/&gt;</span> کارگاه وب</a>
+      <a href="/sign-up.html">ساخت حساب</a>
+    </div>
+  </header>
+
+  <main class="shell auth-layout">
+    <div class="panel auth-panel">
+      <h1>ورود</h1>
+      <form method="post">
+        <label for="username">نام کاربری</label>
+        <input id="username" name="username" dir="auto" autocomplete="username" required>
+
+        <label for="password">گذرواژه</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <p id="feedback" class="message" role="status"></p>
+        <button class="button" type="submit">ورود به حساب</button>
+      </form>
+    </div>
+  </main>
+
+  <script type="module">
+    import { bindForm, postJson } from '/api.js';
+
+    if (new URLSearchParams(location.search).get('registered') === '1') {
+      document.querySelector('#feedback').textContent = 'حساب ساخته شد. حالا وارد شوید.';
+    }
+
+    bindForm(async fields => {
+      await postJson('/sign-in', {
+        username: fields.get('username').trim(),
+        password: fields.get('password')
+      }, {
+        400: 'نام کاربری و گذرواژه را وارد کنید.',
+        401: 'نام کاربری یا گذرواژه درست نیست.'
+      });
+
+      location.replace('/');
+    });
+  </script>
+</body>
+</html>
